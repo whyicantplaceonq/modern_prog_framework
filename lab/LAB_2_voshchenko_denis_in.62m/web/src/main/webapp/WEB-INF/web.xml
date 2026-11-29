@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee" version="5.0">
+  <filter><filter-name>errors</filter-name><filter-class>sumdu.edu.ua.web.error.ErrorFilter</filter-class></filter>
+  <filter-mapping><filter-name>errors</filter-name><url-pattern>/*</url-pattern></filter-mapping>
+  <listener><listener-class>sumdu.edu.ua.web.http.Beans</listener-class></listener>
+  <servlet><servlet-name>books</servlet-name><servlet-class>sumdu.edu.ua.web.http.BooksServlet</servlet-class></servlet>
+  <servlet><servlet-name>booksApi</servlet-name><servlet-class>sumdu.edu.ua.web.http.BooksApiServlet</servlet-class></servlet>
+  <servlet><servlet-name>comments</servlet-name><servlet-class>sumdu.edu.ua.web.http.CommentsServlet</servlet-class></servlet>
+  <servlet-mapping><servlet-name>books</servlet-name><url-pattern>/</url-pattern></servlet-mapping>
+  <servlet-mapping><servlet-name>books</servlet-name><url-pattern>/books/*</url-pattern></servlet-mapping>
+  <servlet-mapping><servlet-name>booksApi</servlet-name><url-pattern>/api/books/*</url-pattern></servlet-mapping>
+  <servlet-mapping><servlet-name>comments</servlet-name><url-pattern>/comments/*</url-pattern></servlet-mapping>
+  <servlet-mapping><servlet-name>comments</servlet-name><url-pattern>/api/comments/*</url-pattern></servlet-mapping>
+</web-app>
