@@ -1,0 +1,1 @@
+<p style="margin:22px 0 0;padding-top:12px;border-top:1px solid #d5dfd4;color:#537062;font-size:13px">BookApp · Сповіщення книжкового каталогу</p>

@@ -1,0 +1,2 @@
+<!doctype html><html lang="uk" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="#{error.missing}"></title><link rel="stylesheet" th:href="@{/catalog.css}"></head>
+<body><header th:replace="~{fragments/header :: header}"></header><main><h1 th:text="#{error.missing}"></h1><p>404 Not Found</p><a th:href="@{/books}" th:text="#{title.books}"></a></main></body></html>
