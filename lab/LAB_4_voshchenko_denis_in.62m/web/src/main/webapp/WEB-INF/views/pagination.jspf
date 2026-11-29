@@ -1,0 +1,14 @@
+<%@ page pageEncoding="UTF-8" %>
+<nav aria-label="Навігація сторінками">
+<c:forEach var="step" items="${[-1,0,1]}">
+  <c:choose>
+    <c:when test="${step == 0}">Сторінка ${current.page()+1} · Записів: ${current.total()}</c:when>
+    <c:when test="${(step == -1 and current.page() > 0) or (step == 1 and (current.page()+1)*current.size() < current.total())}">
+      <c:url var="target" value="${pagePath}"><c:param name="page" value="${current.page()+step}"/><c:param name="size" value="${current.size()}"/>
+        <c:forEach var="key" items="${['q','sort','bookId','author','since']}"><c:if test="${not empty param[key]}"><c:param name="${key}" value="${param[key]}"/></c:if></c:forEach>
+      </c:url>
+      <a href="${fn:escapeXml(target)}">${step == -1 ? 'Назад' : 'Далі'}</a>
+    </c:when>
+  </c:choose>
+</c:forEach>
+</nav>
