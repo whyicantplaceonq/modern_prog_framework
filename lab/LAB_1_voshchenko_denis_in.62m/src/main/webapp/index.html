@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Книга відгуків</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font: 1rem/1.5 "Segoe UI", sans-serif; color: #253a32; background: #f6f4ed; }
+        main { width: min(44rem, 100% - 2.5rem); margin: 3rem auto; }
+        h1, h2 { font-family: Georgia, serif; line-height: 1.15; }
+        h1 { margin: 0 0 1.5rem; font-size: clamp(2.5rem, 6vw, 4rem); }
+        h2 { margin: 2.5rem 0 1rem; }
+        form, li { padding: 1.25rem; background: #fffefa; border: 1px solid #d1d8cd; border-radius: .5rem; }
+        form { display: grid; gap: .9rem; }
+        label { display: grid; gap: .3rem; font-weight: 600; }
+        input, textarea { padding: .6rem; width: 100%; font: inherit; border: 1px solid #9ca99e; border-radius: .25rem; }
+        textarea { resize: vertical; }
+        button { justify-self: start; padding: .65rem 1.1rem; font: inherit; font-weight: 600; color: white; background: #245943; border: 0; border-radius: .25rem; cursor: pointer; }
+        button:disabled { opacity: .65; }
+        ul { padding: 0; list-style: none; }
+        li { margin: .6rem 0; overflow-wrap: anywhere; }
+        li p { white-space: pre-wrap; margin: .45rem 0 0; }
+        time { display: block; font-size: .85rem; color: #56665c; }
+        #status:empty { display: none; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Книга відгуків</h1>
+        <form id="form">
+            <label>Ваше ім’я<input name="author" required maxlength="64" autocomplete="name"></label>
+            <label>Ваш відгук<textarea name="text" required maxlength="1000" rows="3"></textarea></label>
+            <button type="submit">Надіслати відгук</button>
+        </form>
+        <p role="status" id="status"></p>
+        <h2>Відгуки</h2>
+        <p id="empty" hidden>Ще немає відгуків.</p>
+        <ul id="list"></ul>
+    </main>
+    <script>
+        const form = document.getElementById('form');
+        const status = document.getElementById('status');
+
+        async function load() {
+            const response = await fetch('comments', {cache: 'no-store'});
+            if (!response.ok) throw new Error('Не вдалося завантажити відгуки.');
+            const comments = await response.json();
+            const list = document.getElementById('list');
+            list.replaceChildren();
+            document.getElementById('empty').hidden = comments.length > 0;
+            for (const comment of comments) {
+                const item = document.createElement('li');
+                const author = document.createElement('strong');
+                author.textContent = comment.author;
+                const time = document.createElement('time');
+                time.dateTime = comment.createdAt;
+                time.textContent = new Date(comment.createdAt).toLocaleString('uk-UA');
+                const text = document.createElement('p');
+                text.textContent = comment.text;
+                item.append(author, time, text);
+                list.append(item);
+            }
+        }
+
+        form.addEventListener('submit', async event => {
+            event.preventDefault();
+            const button = form.querySelector('button');
+            button.disabled = true;
+            status.textContent = '';
+            try {
+                const body = new URLSearchParams(new FormData(form));
+                const response = await fetch('comments', {method: 'POST', body});
+                if (response.status === 400) throw new Error('Перевірте ім’я та текст відгуку.');
+                if (!response.ok) throw new Error('Не вдалося зберегти відгук.');
+                form.reset();
+                status.textContent = 'Відгук додано.';
+                await load();
+            } catch (error) {
+                status.textContent = error.message;
+            } finally {
+                button.disabled = false;
+            }
+        });
+        load().catch(error => { status.textContent = error.message; });
+    </script>
+</body>
+</html>
