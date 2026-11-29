@@ -1,0 +1,12 @@
+.gitconfig-course
+.agents/
+.codex/
+AGENTS.md
+assignments/
+**/.tools/
+**/target/
+**/data/
+**/.env
+**/.env.*
+**/node_modules/
+~$*
