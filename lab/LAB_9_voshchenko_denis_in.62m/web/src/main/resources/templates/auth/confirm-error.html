@@ -1,0 +1,2 @@
+<!doctype html><html lang="uk" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="#{auth.confirmError}"></title><link rel="stylesheet" th:href="@{/catalog.css}"></head>
+<body><header th:replace="~{fragments/header :: header}"></header><main><h1 th:text="#{auth.confirmError}"></h1><a th:href="@{/login}" th:text="#{auth.login}"></a></main></body></html>

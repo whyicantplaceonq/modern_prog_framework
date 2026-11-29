@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="#{title.error}"></title><link rel="stylesheet" th:href="@{/catalog.css}"></head>
+<body><header th:replace="~{fragments/header :: header}"></header><main>
+<h1 th:text="#{title.error}"></h1><p th:text="${#messages.msg(errorKey)}"></p>
+<a th:href="@{/books}" th:text="#{title.books}"></a>
+</main></body></html>

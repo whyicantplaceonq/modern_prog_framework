@@ -1,0 +1,8 @@
+<!doctype html><html lang="uk" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="#{auth.register}"></title><link rel="stylesheet" th:href="@{/catalog.css}"></head>
+<body><header th:replace="~{fragments/header :: header}"></header><main><h1 th:text="#{auth.register}"></h1>
+<p role="alert" th:if="${registrationFailed}" th:text="#{auth.rejected}"></p>
+<form th:action="@{/register}" method="post" class="fields">
+<label><span th:text="#{auth.email}"></span><input type="email" name="email" autocomplete="email" required maxlength="128" th:value="${email}"></label>
+<label><span th:text="#{auth.nickname}"></span><input name="nickname" autocomplete="nickname" maxlength="128" th:value="${nickname}"></label>
+<label><span th:text="#{auth.password}"></span><input type="password" name="password" autocomplete="new-password" minlength="6" required></label>
+<button th:text="#{auth.register}"></button></form><p><a th:href="@{/login}" th:text="#{auth.login}"></a></p></main></body></html>
