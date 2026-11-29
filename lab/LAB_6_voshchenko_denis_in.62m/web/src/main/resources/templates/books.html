@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="#{title.books}"></title><link rel="stylesheet" th:href="@{/catalog.css}"></head>
+<body><header th:replace="~{fragments/header :: header}"></header><main>
+<h1 th:text="#{title.books}"></h1>
+<form method="get" th:action="@{/books}" class="search">
+  <label><span th:text="#{label.search}"></span><input type="search" name="q" th:value="${q}"></label>
+  <button th:text="#{action.search}"></button>
+</form>
+<p th:if="${#lists.isEmpty(books)}" th:text="#{label.noBooks}"></p>
+<ul th:unless="${#lists.isEmpty(books)}" class="collection">
+  <li th:each="book : ${books}">
+    <a class="book" th:href="@{/comments(bookId=${book.id})}" th:text="${book.title}"></a>
+    <p><span th:text="${book.author}"></span> · <span th:text="${book.pubYear}"></span></p>
+  </li>
+</ul>
+<nav th:aria-label="#{nav.pages}" th:if="${page.page > 0 or (page.page + 1L) * page.size < page.total}">
+  <a th:if="${page.page > 0}" th:href="@{/books(q=${q},page=${page.page-1},size=${page.size})}" th:text="#{nav.prev}"></a>
+  <a th:if="${(page.page + 1L) * page.size < page.total}" th:href="@{/books(q=${q},page=${page.page+1},size=${page.size})}" th:text="#{nav.next}"></a>
+</nav>
+</main></body></html>

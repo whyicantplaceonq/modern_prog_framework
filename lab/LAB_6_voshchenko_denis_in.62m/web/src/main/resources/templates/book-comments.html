@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="#{title.comments}"></title><link rel="stylesheet" th:href="@{/catalog.css}"></head>
+<body><header th:replace="~{fragments/header :: header}"></header><main>
+<h1 th:text="${book.title}"></h1><p><span th:text="${book.author}"></span> · <span th:text="${book.pubYear}"></span></p>
+<h2 th:text="#{title.comments}"></h2>
+<p role="alert" th:if="${errorKey}" th:text="${#messages.msg(errorKey)}"></p>
+<p th:if="${#lists.isEmpty(comments)}" th:text="#{label.noComments}"></p>
+<ul class="collection" th:unless="${#lists.isEmpty(comments)}"><li th:each="comment : ${comments}">
+  <strong th:text="${comment.author}"></strong> · <time th:datetime="${comment.createdAt}" th:text="${comment.createdAt}"></time>
+  <p class="text" th:text="${comment.text}"></p>
+  <form method="post" th:action="@{/comments/delete}">
+    <input type="hidden" name="bookId" th:value="${book.id}"><input type="hidden" name="commentId" th:value="${comment.id}">
+    <button class="secondary" th:text="#{action.delete}"></button>
+  </form>
+</li></ul>
+<nav th:aria-label="#{nav.pages}" th:if="${page.page > 0 or (page.page + 1L) * page.size < page.total}">
+  <a th:if="${page.page > 0}" th:href="@{/comments(bookId=${book.id},page=${page.page-1},size=${page.size})}" th:text="#{nav.prev}"></a>
+  <a th:if="${(page.page + 1L) * page.size < page.total}" th:href="@{/comments(bookId=${book.id},page=${page.page+1},size=${page.size})}" th:text="#{nav.next}"></a>
+</nav>
+<h2 th:text="#{label.addComment}"></h2>
+<form th:action="@{/comments}" method="post" class="fields"><input type="hidden" name="bookId" th:value="${book.id}">
+  <label><span th:text="#{label.author}"></span><input name="author" th:value="${author}" required maxlength="64"></label>
+  <label><span th:text="#{label.text}"></span><textarea name="text" th:text="${text}" required maxlength="1000"></textarea></label>
+  <button th:text="#{label.addComment}"></button>
+</form>
+</main></body></html>
