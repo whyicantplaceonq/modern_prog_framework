@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org" th:fragment="formPage" th:lang="${#locale.language}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="#{label.addBook}"></title><link rel="stylesheet" th:href="@{/catalog.css}"></head>
+<body><header th:replace="~{fragments/header :: header}"></header><main>
+<h1 th:text="#{label.addBook}"></h1>
+<form method="post" th:action="@{/books}" th:object="${bookForm}" class="fields">
+  <label><span th:text="#{label.title}"></span><input th:field="*{title}" maxlength="255" required>
+    <small th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></small></label>
+  <label><span th:text="#{label.author}"></span><input th:field="*{author}" maxlength="255" required>
+    <small th:if="${#fields.hasErrors('author')}" th:errors="*{author}"></small></label>
+  <label><span th:text="#{label.year}"></span><input type="number" th:field="*{pubYear}" min="1" required>
+    <small th:if="${#fields.hasErrors('pubYear')}" th:errors="*{pubYear}"></small></label>
+  <button th:text="#{label.addBook}"></button>
+</form>
+</main></body></html>

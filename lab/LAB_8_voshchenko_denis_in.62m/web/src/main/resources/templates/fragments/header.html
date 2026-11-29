@@ -1,0 +1,11 @@
+<header xmlns:th="http://www.thymeleaf.org" th:fragment="header">
+  <nav th:aria-label="#{nav.main}">
+    <a th:href="@{/books}" th:text="#{title.books}"></a>
+    <a th:href="@{/books/add}" th:text="#{label.addBook}"></a>
+  </nav>
+  <nav th:aria-label="#{nav.language}">
+    <a lang="uk" th:href="@{/books(lang='uk')}" th:attr="aria-current=${#locale.language == 'uk' ? 'true' : null}">Українська</a>
+    <a lang="en" th:href="@{/books(lang='en')}" th:attr="aria-current=${#locale.language == 'en' ? 'true' : null}">English</a>
+    <a lang="fr" th:href="@{/books(lang='fr')}" th:attr="aria-current=${#locale.language == 'fr' ? 'true' : null}">Français</a>
+  </nav>
+</header>
