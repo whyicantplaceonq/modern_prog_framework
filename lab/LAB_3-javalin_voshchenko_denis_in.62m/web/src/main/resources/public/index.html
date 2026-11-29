@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог книг</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#faf8f2;color:#193f32;font:1rem/1.6 "Segoe UI",sans-serif}
+    main{max-width:54rem;margin:auto;padding:2rem 1.25rem}h1,h2{font-family:Georgia,serif;line-height:1.1}
+    h1{font-size:clamp(2rem,6vw,3.4rem)}li{padding:.9rem 0;border-bottom:1px solid #c6cfc6}
+    li strong{font-family:Georgia,serif;font-size:1.35rem;display:block}ul{padding:0;list-style:none}
+    form,nav{display:flex;align-items:end;gap:.65rem}label{display:grid}button,input{font:inherit;padding:.4rem .65rem;border:1px solid #829787;border-radius:.3rem}
+    button{background:#23513e;color:white;cursor:pointer}button:disabled{opacity:.5}p[role=alert]{color:#8e1515}
+  </style>
+</head>
+<body><main>
+  <h1>Каталог книг</h1>
+  <form id="search"><label>Назва або автор<input type="search" name="q"></label><button>Знайти</button></form>
+  <p id="problem" role="alert"></p><ul id="book-list"></ul><p id="count" aria-live="polite"></p>
+  <nav aria-label="Навігація сторінками"><button id="prev" disabled>Назад</button><button id="next" disabled>Далі</button></nav>
+</main><script>
+  const search = document.getElementById("search"), list = document.getElementById("book-list");
+  const prev = document.getElementById("prev"), next = document.getElementById("next");
+  let page = 0, query = "", sequence = 0;
+  async function loadBooks() {
+    const request = ++sequence;
+    prev.disabled = next.disabled = true;
+    document.getElementById("problem").textContent = "";
+    try {
+      const response = await fetch("/api/books?" + new URLSearchParams({q:query, page, size:10}));
+      const data = await response.json();
+      if (request !== sequence) return;
+      if (!response.ok) throw new Error(data.error.message);
+      list.replaceChildren();
+      for (const book of data.items) {
+        const li = document.createElement("li"), title = document.createElement("strong");
+        title.textContent = book.title; li.append(title, document.createTextNode(book.author + " · " + book.pubYear)); list.append(li);
+      }
+      document.getElementById("count").textContent = data.total ? "Сторінка " + (page + 1) + " · Знайдено книг: " + data.total : "Книг не знайдено.";
+      prev.disabled = page === 0; next.disabled = (page + 1) * data.size >= data.total;
+    } catch (error) { if (request === sequence) document.getElementById("problem").textContent = error.message; }
+  }
+  search.onsubmit = event => { event.preventDefault(); query = search.elements.q.value; page = 0; loadBooks(); };
+  prev.onclick = () => { page--; loadBooks(); }; next.onclick = () => { page++; loadBooks(); };
+  loadBooks();
+</script></body></html>

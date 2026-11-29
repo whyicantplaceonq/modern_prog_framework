@@ -1,0 +1,41 @@
+@base = http://localhost:8080
+@bookId = 1
+
+### Каталог із пошуком і пагінацією
+GET {{base}}/api/books?q=Кобзар&page=0&size=5&sort=title,asc
+
+### Окрема книга
+GET {{base}}/api/books/{{bookId}}
+
+### Додавання книги
+POST {{base}}/api/books
+Content-Type: application/json
+
+{
+  "title": "Тестова книга",
+  "author": "Автор",
+  "pubYear": 2025
+}
+
+### Додати коментар; його ID використовує наступний DELETE
+# @name addComment
+POST {{base}}/api/comments
+Content-Type: application/json
+
+{
+  "bookId": {{bookId}},
+  "author": "Читач",
+  "text": "Дякую за книгу!"
+}
+
+### Коментарі книги
+GET {{base}}/api/comments?bookId={{bookId}}&page=0&size=5
+
+### Видалити створений коментар
+DELETE {{base}}/api/comments/{{addComment.response.body.$.id}}?bookId={{bookId}}
+
+### Помилка параметра
+GET {{base}}/api/books?page=wrong
+
+### Відсутня книга
+GET {{base}}/api/books/999999
