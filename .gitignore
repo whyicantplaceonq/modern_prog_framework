@@ -10,3 +10,4 @@ assignments/
 **/.env.*
 **/node_modules/
 ~$*
+/zvit/
