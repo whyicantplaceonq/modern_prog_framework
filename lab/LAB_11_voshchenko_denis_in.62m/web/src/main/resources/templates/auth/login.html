@@ -1,0 +1,10 @@
+<!doctype html><html lang="uk" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="#{auth.login}"></title><link rel="stylesheet" th:href="@{/catalog.css}"></head>
+<body><header th:replace="~{fragments/header :: header}"></header><main><h1 th:text="#{auth.login}"></h1>
+<p th:if="${param.logout}" th:text="#{auth.signedOut}"></p>
+<p th:if="${param.confirmed}" th:text="#{auth.verified}"></p>
+<p th:if="${param.registered}" th:text="#{auth.sent}"></p>
+<p role="alert" th:if="${param.error}" th:text="#{auth.invalid}"></p>
+<form th:action="@{/login}" method="post" class="fields">
+<label><span th:text="#{auth.email}"></span><input type="email" name="username" autocomplete="username" required maxlength="128"></label>
+<label><span th:text="#{auth.password}"></span><input type="password" name="password" autocomplete="current-password" required></label>
+<button th:text="#{auth.login}"></button></form><p><a th:href="@{/register}" th:text="#{auth.register}"></a></p></main></body></html>

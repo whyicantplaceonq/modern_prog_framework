@@ -1,0 +1,13 @@
+<header xmlns:sec="http://www.thymeleaf.org/extras/spring-security" xmlns:th="http://www.thymeleaf.org" th:fragment="header">
+  <nav th:aria-label="#{nav.main}">
+    <a th:href="@{/books}" th:text="#{title.books}"></a>
+    <a sec:authorize="hasRole('ADMIN')" th:href="@{/books/add}" th:text="#{label.addBook}"></a>
+    <span sec:authorize="isAuthenticated()"><span sec:authentication="name"></span> <span th:text="${currentUserNickname}"></span></span>
+    <form sec:authorize="isAuthenticated()" method="post" th:action="@{/logout}"><button th:text="#{auth.logout}"></button></form>
+  </nav>
+  <nav th:aria-label="#{nav.language}">
+    <a lang="uk" th:href="@{/books(lang='uk')}" th:attr="aria-current=${#locale.language == 'uk' ? 'true' : null}">Українська</a>
+    <a lang="en" th:href="@{/books(lang='en')}" th:attr="aria-current=${#locale.language == 'en' ? 'true' : null}">English</a>
+    <a lang="fr" th:href="@{/books(lang='fr')}" th:attr="aria-current=${#locale.language == 'fr' ? 'true' : null}">Français</a>
+  </nav>
+</header>

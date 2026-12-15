@@ -1,0 +1,11 @@
+**/target/
+**/data/
+.git/
+.idea/
+screenshots/
+test-results/
+README.md
+compose.yaml
+render.env.example
+**/.env
+**/.env.*

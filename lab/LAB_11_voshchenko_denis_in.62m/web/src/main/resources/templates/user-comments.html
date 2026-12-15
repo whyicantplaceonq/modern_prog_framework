@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="#{user.comments}"></title><link rel="stylesheet" th:href="@{/catalog.css}"></head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<main>
+    <h1 th:text="#{user.comments} + ': ' + ${username}">Коментарі користувача</h1>
+    <p th:if="${#lists.isEmpty(comments)}" th:text="#{user.noComments}">Коментарів немає.</p>
+    <ul class="collection" th:unless="${#lists.isEmpty(comments)}">
+        <li th:each="entry : ${comments}">
+            <a th:href="@{/books/{id}(id=${entry.book.id})}" th:text="${entry.book.title}">Книга</a>
+            <p th:text="${entry.comment.text}">Коментар</p>
+            <time th:text="${entry.comment.createdAt}">Дата</time>
+        </li>
+    </ul>
+</main>
+</body>
+</html>

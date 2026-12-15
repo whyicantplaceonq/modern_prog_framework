@@ -1,0 +1,41 @@
+# Локальне оточення: PostgreSQL (як на Render) і, за потреби, контейнер застосунку.
+#   docker compose up -d db                 - лише база даних
+#   docker compose --profile app up --build - база та застосунок із Dockerfile
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: mpf_labs
+      POSTGRES_USER: mpf_user
+      POSTGRES_PASSWORD: mpf_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mpf_user -d mpf_labs"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    profiles: ["app"]
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/mpf_labs
+      SPRING_DATASOURCE_USERNAME: mpf_user
+      SPRING_DATASOURCE_PASSWORD: mpf_pass
+      APP_BASE_URL: http://localhost:8080
+      # Значення беруться з оточення оболонки; без ключа листи не надсилаються
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      APP_MAIL_ADMIN: ${APP_MAIL_ADMIN:-}
+      LAB_ADMIN_EMAIL: ${LAB_ADMIN_EMAIL:-}
+      LAB_ADMIN_PASSWORD: ${LAB_ADMIN_PASSWORD:-}
+
+volumes:
+  pgdata:
