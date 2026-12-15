@@ -33,14 +33,10 @@
 | Workflow GitHub Actions: `build`, артефакт `web-jar`, `promote-to-deploy` | пройдено (знімок 13) |
 | PostgreSQL 18 на Render (Frankfurt), статус Available | пройдено (09a) |
 | Web Service (Docker, гілка `deploy`): у журналі `Successfully applied 4 migrations`, `Tomcat started on port 10000`, `Your service is live` | пройдено (09, 10) |
-| `/actuator/health` на `onrender.com` повертає `{"status":"UP"}` | пройдено (знімок health очікується) |
+| `/actuator/health` на `onrender.com` повертає `{"status":"UP"}` | пройдено (знімок 11) |
 | Вхід адміністратора, додавання книги, коментар до книги | пройдено (14, 15a–15d) |
 | Реальна доставка через Resend: лист підтвердження (Opened) і лист про нову книгу | пройдено (12, 12b) |
 | Дані у хмарній PostgreSQL (`SELECT ... FROM users` через psql) | пройдено (16) |
-
-## Не підтверджено знімком
-
-* Скріншот `/actuator/health` із публічною адресою в кадрі (у звіті поки заповнювач).
 
 ## Знімки (`screenshots/`)
 
