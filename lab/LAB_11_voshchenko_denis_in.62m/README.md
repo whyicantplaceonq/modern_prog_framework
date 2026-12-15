@@ -11,7 +11,7 @@
 | Листи | SMTP (`JavaMailSender`, профіль Gmail) прибрано. `MailService` реалізує порт `MailPort` і через `RestTemplate` надсилає `POST https://api.resend.com/emails` із заголовком `Authorization: Bearer <ключ>`. Нові шаблон `verify.ftl` і лист підтвердження реєстрації |
 | Actuator | Залежність `spring-boot-starter-actuator`; `health` доступний усім без деталей, `info` і `metrics` — лише ролі ADMIN |
 | Контейнер | `Dockerfile` (багатоетапний, JRE 17, користувач без прав root), `.dockerignore`, `compose.yaml` |
-| CI/CD | Workflow `.github/workflows/lab11-deploy.yml` у корені репозиторію: тести на PostgreSQL, потім fast-forward гілки `deploy` із `predeploy` |
+| CI/CD | Workflow `.github/workflows/lab11-deploy.yml` у корені репозиторію: тести на PostgreSQL, збирання й збереження JAR веб-модуля як артефакту `web-jar`, потім fast-forward гілки `deploy` із `predeploy` |
 
 ## Локальний запуск
 

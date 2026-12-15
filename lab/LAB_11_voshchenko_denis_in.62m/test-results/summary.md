@@ -9,7 +9,7 @@
 * Mail-fix: `MailService implements MailPort` надсилає листи через HTTP API Resend; SMTP та профіль Gmail прибрано; шаблон `verify.ftl`.
 * Spring Boot Actuator (`health`, `info`, `metrics`), `health` без деталей. `info` і `metrics` закрито роллю ADMIN.
 * Багатоетапний `Dockerfile`, `.dockerignore`, `compose.yaml`.
-* Workflow GitHub Actions `.github/workflows/lab11-deploy.yml` (PostgreSQL 18 у сервісі, просування `predeploy` → `deploy`).
+* Workflow GitHub Actions `.github/workflows/lab11-deploy.yml` (PostgreSQL 18 у сервісі, `mvn clean package`, артефакт `web-jar` із JAR веб-модуля, просування `predeploy` → `deploy`).
 * README із командами, змінними середовища та покроковим розгортанням на Render; `render.env.example`.
 
 ## Пройдені перевірки

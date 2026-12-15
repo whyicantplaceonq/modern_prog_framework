@@ -43,6 +43,12 @@ jobs:
           cache: maven
       - name: Build & Test with Maven
         run: mvn -B clean package --file "$LAB_DIR/pom.xml"
+      - name: Upload web JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-jar
+          path: ${{ env.LAB_DIR }}/web/target/web-*.jar
+          if-no-files-found: error
 
   promote-to-deploy:
     needs: build
